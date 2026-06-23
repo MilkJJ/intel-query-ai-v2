@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package intelqueryai.v1;
+
+import "common.proto";
+
+message UserQueryRequest {
+  string session_id = 1;
+  string text = 2;
+}
+
+message UserQueryResponse {
+  string answer = 1;
+  string route = 2;
+  float confidence = 3;
+  bool needs_clarification = 4;
+  repeated string clarification_options = 5;
+}
+
+service OrchestratorService {
+  rpc Ping(PingRequest) returns (PingResponse);
+  rpc HandleQuery(UserQueryRequest) returns (UserQueryResponse);
+}
+

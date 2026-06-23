@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package intelqueryai.v1;
+
+import "common.proto";
+
+message AnalysisRequest {
+  string session_id = 1;
+  string video_path = 2;
+  string payload = 3;
+}
+
+message AnalysisResponse {
+  string summary = 1;
+  string artifact_path = 2;
+  float confidence = 3;
+}
+
+service TranscriptionService {
+  rpc Ping(PingRequest) returns (PingResponse);
+  rpc Analyze(AnalysisRequest) returns (AnalysisResponse);
+}
+
+service VisionService {
+  rpc Ping(PingRequest) returns (PingResponse);
+  rpc Analyze(AnalysisRequest) returns (AnalysisResponse);
+}
+
+service GenerationService {
+  rpc Ping(PingRequest) returns (PingResponse);
+  rpc Analyze(AnalysisRequest) returns (AnalysisResponse);
+}
+

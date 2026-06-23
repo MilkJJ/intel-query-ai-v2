@@ -1,0 +1,10 @@
+{
+  "ollama": {
+    "model": "llama3.1:8b",
+    "pulled": true
+  },
+  "huggingface": {
+    "stt": "openai/whisper-small",
+    "vision": "google/owlvit-base-patch32"
+  }
+}
